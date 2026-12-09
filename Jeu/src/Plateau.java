@@ -5,5 +5,35 @@
  * (estBlanc, estVide, dansLePlateau...).
  */
 public class Plateau {
+    char[][] echequier = new char[8][8];
+    static char VIDE = '.';
+    static String PIECES = "TCFDRFCT";
 
-}
+
+        public void remplirEchiquier () {
+            // 1. tout vider
+            for (int ligne = 0; ligne < 8; ligne++) {
+                for (int col = 0; col < 8; col++) {
+                    echequier[ligne][col] = VIDE;
+                }
+            }
+            // 2. Mise en place des pièces
+            for (int c = 0; c < 8; c++) {
+                char pieces = PIECES.charAt(c);
+
+                echequier[0][c] = Character.toLowerCase(pieces) ;
+                echequier[1][c] = 'p';
+                echequier[6][c] = 'P';
+                echequier[7][c] = pieces;
+            }
+        }
+    }
+
+
+
+
+
+
+
+
+
