@@ -28,17 +28,59 @@ public class Plateau {
 		}
 	}
 
-	public void afficherEchiquier() {  //Antoine : je compte faire un affichage plus joli avec les lettres et chiffres sur les bords et des séparateurs.
-		System.out.println("   a   b   c   d   e   f   g   h");
+	// Couleurs ANSI (si le terminal affiche des caracteres bizarres, mettre COLOR=false)
+	static final boolean COLOR = true;
+	static final String RESET      = COLOR ? "\u001B[0m"  : "";
+	static final String CASE_CLAIRE = COLOR ? "\u001B[44m" : ""; // fond bleu
+	static final String CASE_SOMBRE = COLOR ? "\u001B[40m" : ""; // fond noir
+	static final String PIECE_BLANCHE = COLOR ? "\u001B[97m" : ""; // blanc vif
+	static final String PIECE_NOIRE   = COLOR ? "\u001B[91m" : ""; // rouge clair
+	static final String SEPARATEUR    = COLOR ? "\u001B[90m" : ""; // gris
+	static final String ACTIF         = COLOR ? "\u001B[1;93m" : ""; // jaune vif + gras
+
+	public void afficherEchiquier(String tourDe) {
+		final char VERT = '│', CROIX = '┼', INTER = '├', INTERD = '┤';
+
+		System.out.println("\n     a   b   c   d   e   f   g   h");
+		System.out.println("   ┌───┬───┬───┬───┬───┬───┬───┬───┐");
+
 		for (int ligne = 0; ligne < 8; ligne++) {
 			int numero = 8 - ligne;
-			System.out.print(numero + "  ");
+			System.out.print(" " + numero + " ");
 			for (int col = 0; col < 8; col++) {
-				System.out.print(echiquier[ligne][col] + "   ");
+				String fond = (ligne + col) % 2 == 0 ? CASE_CLAIRE : CASE_SOMBRE;
+				char p = echiquier[ligne][col];
+				String couleur = Character.isUpperCase(p) ? PIECE_BLANCHE : PIECE_NOIRE;
+				String symbole = (p == VIDE) ? " " : String.valueOf(p);
+				System.out.print(SEPARATEUR + VERT + RESET + fond + couleur + " " + symbole + " " + RESET);
 			}
-			System.out.println();
+			System.out.print(SEPARATEUR + VERT + RESET);
+			afficherEtiquetteCote(ligne, tourDe);
+
+			if (ligne < 7) {
+				System.out.println("   " + INTER + "───" + CROIX + "───" + CROIX + "───" + CROIX + "───"
+						+ CROIX + "───" + CROIX + "───" + CROIX + "───" + CROIX + "───" + INTERD);
+			}
 		}
-		//System.out.println("   a   b   c   d   e   f   g   h");
+		System.out.println("   └───┴───┴───┴───┴───┴───┴───┴───┘");
+	}
+
+	/** Affiche à droite du plateau (rangées 8 et 1) quel joueur est en haut / en bas,
+	 *  avec un marqueur sur celui qui a le tour. Termine la ligne. */
+	private void afficherEtiquetteCote(int ligne, String tourDe) {
+		String etiquette = null;
+		if (ligne == 0) etiquette = "Joueur Noir (en haut)";
+		if (ligne == 7) etiquette = "Joueur Blanc (en bas)";
+		if (etiquette == null) {
+			System.out.println();
+			return;
+		}
+		boolean aLeTour = (tourDe.equals("noir") && ligne == 0) || (tourDe.equals("blanc") && ligne == 7);
+		if (aLeTour) {
+			System.out.println("   " + ACTIF + "◀ " + etiquette + " — à toi de jouer !" + RESET);
+		} else {
+			System.out.println("   " + SEPARATEUR + etiquette + RESET);
+		}
 	}
 
 
