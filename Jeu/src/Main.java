@@ -11,8 +11,22 @@ public class Main {
 		String piece = "";
 
 		plateau.remplirEchiquier();
-		plateau.afficherEchiquier();
-		piece = mouvements.choisirPiece(plateau, tourDe);
+		while (true) {
+			System.out.println("Tour du joueur " + tourDe);
+			
+			plateau.afficherEchiquier(tourDe);
+			piece = mouvements.choisirPiece(plateau, tourDe);
+			mouvements.choisirCase(plateau, piece, tourDe);
 
+
+
+
+			// Changement de tour
+			if (tourDe.equals("blanc")) {
+				tourDe = "noir";
+			} else {
+				tourDe = "blanc";
+			}
+		}
 	}
 }
