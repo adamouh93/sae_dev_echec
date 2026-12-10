@@ -8,12 +8,11 @@ public class Main {
 		String tourDe = "blanc";
 		Plateau plateau = new Plateau();
 		Mouvements mouvements = new Mouvements();
-		char piece = ' ';
+		String piece = "";
 
 		plateau.remplirEchiquier();
 		plateau.afficherEchiquier();
 		piece = mouvements.choisirPiece(plateau, tourDe);
-		
 
 	}
 }

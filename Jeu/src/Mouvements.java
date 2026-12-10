@@ -6,7 +6,7 @@ import java.util.Scanner;
  * (coupsTour, coupsFou...), et deplacer, qui joue le coup sur le plateau.
  */
 public class Mouvements {
-	public char choisirPiece(Plateau plateau, String tourDe){
+	public String choisirPiece(Plateau plateau, String tourDe){
 		boolean pieceChoisie = false;
 		String position = "";
 		Scanner sc = new Scanner(System.in);
@@ -28,10 +28,10 @@ public class Mouvements {
 				break;
 			} else {
 				pieceChoisie = true;
-				System.out.println("Vous avez choisi la pièce : " + piece);
+				System.out.println("Vous avez choisi la pièce : " + piece + " en " + position);
 			
 			}
 		}
-		return plateau.echequier[8 - Character.getNumericValue(position.charAt(1))][position.charAt(0) - 'a'];
+		return position;
 	}
 }
