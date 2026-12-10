@@ -28,15 +28,14 @@ public class Plateau {
 		}
 	}
 
-	// Couleurs ANSI (si le terminal affiche des caracteres bizarres, mettre COLOR=false)
-	static final boolean COLOR = true;
-	static final String RESET      = COLOR ? "\u001B[0m"  : "";
-	static final String CASE_CLAIRE = COLOR ? "\u001B[44m" : ""; // fond bleu
-	static final String CASE_SOMBRE = COLOR ? "\u001B[40m" : ""; // fond noir
-	static final String PIECE_BLANCHE = COLOR ? "\u001B[97m" : ""; // blanc vif
-	static final String PIECE_NOIRE   = COLOR ? "\u001B[91m" : ""; // rouge clair
-	static final String SEPARATEUR    = COLOR ? "\u001B[90m" : ""; // gris
-	static final String ACTIF         = COLOR ? "\u001B[1;93m" : ""; // jaune vif + gras
+	// Couleurs ANSI
+	static final String RESET        = "\u001B[0m";
+	static final String CASE_BLANCHE = "\u001B[107m";
+	static final String CASE_NOIRE   = "\u001B[40m";
+	static final String PIECE_BLANCHE = "\u001B[97m";
+	static final String PIECE_NOIRE   = "\u001B[91m";
+	static final String SEPARATEUR    = "\u001B[90m";
+	static final String ACTIF         = "\u001B[1;93m";
 
 	public void afficherEchiquier(String tourDe) {
 		final char VERT = '│', CROIX = '┼', INTER = '├', INTERD = '┤';
@@ -48,7 +47,7 @@ public class Plateau {
 			int numero = 8 - ligne;
 			System.out.print(" " + numero + " ");
 			for (int col = 0; col < 8; col++) {
-				String fond = (ligne + col) % 2 == 0 ? CASE_CLAIRE : CASE_SOMBRE;
+				String fond = (ligne + col) % 2 == 0 ? CASE_BLANCHE : CASE_NOIRE;
 				char p = echiquier[ligne][col];
 				String couleur = Character.isUpperCase(p) ? PIECE_BLANCHE : PIECE_NOIRE;
 				String symbole = (p == VIDE) ? " " : String.valueOf(p);
