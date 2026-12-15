@@ -32,7 +32,7 @@ public class Plateau {
 	static final String RESET        = "\u001B[0m";
 	static final String CASE_BLANCHE = "\033[48;5;180m"; // beige
 	static final String CASE_NOIRE   = "\033[48;5;130m";
-	static final String PIECE_BLANCHE = "\u001B[1;97m"; // blanc gras
+	static final String PIECE_BLANCHE = "\u001B[37m"; // blanc
 	static final String PIECE_NOIRE   = "\u001B[1;30m"; // noir gras
 	static final String SEPARATEUR    = "\u001B[90m";
 	static final String ACTIF         = "\u001B[1;93m";
