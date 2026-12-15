@@ -16,7 +16,6 @@ public class Mouvements {
 
 		while (!pieceChoisie) {
 			System.out.println("Choisissez une pièce à déplacer (ex : e2) : ");
-
 			if (!sc.hasNextLine()) {
 				System.out.println("Plus aucune entrée disponible.");
 				return "";
