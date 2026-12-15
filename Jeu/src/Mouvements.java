@@ -12,9 +12,11 @@ public class Mouvements {
 		boolean pieceChoisie = false;
 		String position = "";
 
-		System.out.println("Choisissez une pièce à déplacer (ex : e2) : ");
+
 
 		while (!pieceChoisie) {
+			System.out.println("Choisissez une pièce à déplacer (ex : e2) : ");
+
 			if (!sc.hasNextLine()) {
 				System.out.println("Plus aucune entrée disponible.");
 				return "";
@@ -37,13 +39,10 @@ public class Mouvements {
 			if (Plateau.estVide(piece)) {
 				System.out.println("Aucune pièce à cette position.");
 				continue;
-			} else if (tourDe.equals("blanc") && Plateau.estNoir(piece)) {
+			} else if (!Plateau.estAuJoueur(piece, tourDe)) {
 				System.out.println("Ce n'est pas votre pièce.");
 				continue;
-			} else if (tourDe.equals("noir") && Plateau.estBlanc(piece)) {
-				System.out.println("Ce n'est pas votre pièce.");
-				continue;
-			} else {
+			}  else {
 				pieceChoisie = true;
 				System.out.println("Vous avez choisi la pièce : " + piece + " en " + position);
 
@@ -51,6 +50,8 @@ public class Mouvements {
 		}
 		return position;
 	}
+
+
 	public String choisirCase (Plateau plateau, String position, String tourDe){
 		if (position.length() != 2) {
 			return "";
@@ -66,7 +67,7 @@ public class Mouvements {
 			switch (piece) {
 				case 'P':
 				case 'p':
-					if (ligne + 1 < 8 && Plateau.estVide(plateau.echiquier[ligne + 1][col])) {
+					if (Plateau.dansLePlateau(ligne+1, col )&& Plateau.estVide(plateau.echiquier[ligne + 1][col])) {
 						coupsPossibles += (char) ('a' + col) + Integer.toString(8 - (ligne + 1)) + " ";
 					}
 					System.out.println("Coups possibles pour le pion : " + coupsPossibles);
@@ -85,6 +86,11 @@ public class Mouvements {
 		}
 
 		return coupsChoisis;
+	}
+
+	public static void deplacement(Plateau plateau, int l1, int l2, int c1, int c2 ){
+		plateau.echiquier[l2][c2] = plateau.echiquier[l1][c1];
+		plateau.echiquier[l1][c1] = Plateau.VIDE;
 	}
 	
 }

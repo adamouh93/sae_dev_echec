@@ -21,6 +21,7 @@ public class Main {
 
 
 
+
 			// Changement de tour
 			if (tourDe.equals("blanc")) {
 				tourDe = "noir";

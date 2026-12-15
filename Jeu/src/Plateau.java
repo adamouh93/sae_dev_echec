@@ -30,18 +30,18 @@ public class Plateau {
 
 	// Couleurs ANSI
 	static final String RESET        = "\u001B[0m";
-	static final String CASE_BLANCHE = "\u001B[107m";
-	static final String CASE_NOIRE   = "\u001B[40m";
-	static final String PIECE_BLANCHE = "\u001B[97m";
-	static final String PIECE_NOIRE   = "\u001B[91m";
+	static final String CASE_BLANCHE = "\033[48;5;180m"; // beige
+	static final String CASE_NOIRE   = "\033[48;5;130m";
+	static final String PIECE_BLANCHE = "\u001B[1;97m"; // blanc gras
+	static final String PIECE_NOIRE   = "\u001B[1;30m"; // noir gras
 	static final String SEPARATEUR    = "\u001B[90m";
 	static final String ACTIF         = "\u001B[1;93m";
 
 	public void afficherEchiquier(String tourDe) {
 		final char VERT = '│', CROIX = '┼', INTER = '├', INTERD = '┤';
 
-		System.out.println("\n     a   b   c   d   e   f   g   h");
-		System.out.println("   ┌───┬───┬───┬───┬───┬───┬───┬───┐");
+		System.out.println("\n      a     b     c     d     e     f     g     h");
+		System.out.println("   ┌─────┬─────┬─────┬─────┬─────┬─────┬─────┬─────┐");
 
 		for (int ligne = 0; ligne < 8; ligne++) {
 			int numero = 8 - ligne;
@@ -51,17 +51,17 @@ public class Plateau {
 				char p = echiquier[ligne][col];
 				String couleur = Character.isUpperCase(p) ? PIECE_BLANCHE : PIECE_NOIRE;
 				String symbole = (p == VIDE) ? " " : String.valueOf(p);
-				System.out.print(SEPARATEUR + VERT + RESET + fond + couleur + " " + symbole + " " + RESET);
+				System.out.print(SEPARATEUR + VERT + RESET + fond + couleur + "  " + symbole + "  " + RESET);
 			}
 			System.out.print(SEPARATEUR + VERT + RESET);
 			afficherEtiquetteCote(ligne, tourDe);
 
 			if (ligne < 7) {
-				System.out.println("   " + INTER + "───" + CROIX + "───" + CROIX + "───" + CROIX + "───"
-						+ CROIX + "───" + CROIX + "───" + CROIX + "───" + CROIX + "───" + INTERD);
+				System.out.println("   " + INTER + "─────" + CROIX + "─────" + CROIX + "─────" + CROIX + "─────"
+						+ CROIX + "─────" + CROIX + "─────" + CROIX + "─────" + CROIX + "─────" + INTERD);
 			}
 		}
-		System.out.println("   └───┴───┴───┴───┴───┴───┴───┴───┘");
+		System.out.println("   └─────┴─────┴─────┴─────┴─────┴─────┴─────┴─────┘");
 	}
 
 	/** Affiche à droite du plateau (rangées 8 et 1) quel joueur est en haut / en bas,
@@ -89,6 +89,10 @@ public class Plateau {
 	public static boolean estNoir(char c)  { return Character.isLowerCase(c); }
 	public static boolean dansLePlateau(int ligne, int col) {
 		return ligne >= 0 && ligne < 8 && col >= 0 && col < 8;
+	}
+	public static boolean estAuJoueur(char piece, String tourDe) {
+		if (estVide(piece)) return false;
+		return tourDe.equals("blanc") ? estBlanc(piece) : estNoir(piece);
 	}
 }
 
