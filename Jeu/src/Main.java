@@ -6,17 +6,15 @@
 public class Main {
 	public static void main(String[] args) {
 		String tourDe = "blanc";
-		Plateau plateau = new Plateau();
+		char[][] echiquier = Plateau.creerEchiquier();
 		Mouvements mouvements = new Mouvements();
 		String piece = "";
 
-		plateau.remplirEchiquier();
 		while (true) {
 			System.out.println("Tour du joueur " + tourDe);
-			
-			plateau.afficherEchiquier(tourDe);
-			piece = mouvements.choisirPiece(plateau, tourDe);
-			mouvements.choisirCase(plateau, piece, tourDe);
+
+			Plateau.afficherEchiquier(echiquier, tourDe);
+			piece = Saisie.choisirPiece(echiquier, tourDe);
 
 
 

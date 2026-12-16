@@ -5,12 +5,19 @@
  * (estBlanc, estVide, dansLePlateau...).
  */
 public class Plateau {
-	char[][] echiquier = new char[8][8];
-	static char VIDE = '.';
-	static String PIECES = "TCFDRFCT";
+	static final char VIDE = '.';
+	static final String PIECES = "TCFDRFCT";
 
 
-	public void remplirEchiquier() {
+	/** Crée un échiquier 8x8 avec les pièces en position de départ. */
+	public static char[][] creerEchiquier() {
+		char[][] echiquier = new char[8][8];
+		remplirEchiquier(echiquier);
+		return echiquier;
+	}
+
+	/** Remet toutes les pièces de l'échiquier en position de départ. */
+	public static void remplirEchiquier(char[][] echiquier) {
 		// 1. tout vider
 		for (int ligne = 0; ligne < 8; ligne++) {
 			for (int col = 0; col < 8; col++) {
@@ -32,12 +39,12 @@ public class Plateau {
 	static final String RESET        = "\u001B[0m";
 	static final String CASE_BLANCHE = "\033[48;5;180m"; // beige
 	static final String CASE_NOIRE   = "\033[48;5;130m";
-	static final String PIECE_BLANCHE = "\u001B[37m"; // blanc
+	static final String PIECE_BLANCHE = "\u001B[1;97m"; // blanc vif gras
 	static final String PIECE_NOIRE   = "\u001B[1;30m"; // noir gras
 	static final String SEPARATEUR    = "\u001B[90m";
 	static final String ACTIF         = "\u001B[1;93m";
 
-	public void afficherEchiquier(String tourDe) {
+	public static void afficherEchiquier(char[][] echiquier, String tourDe) {
 		final char VERT = '│', CROIX = '┼', INTER = '├', INTERD = '┤';
 
 		System.out.println("\n      a     b     c     d     e     f     g     h");
@@ -66,7 +73,7 @@ public class Plateau {
 
 	/** Affiche à droite du plateau (rangées 8 et 1) quel joueur est en haut / en bas,
 	 *  avec un marqueur sur celui qui a le tour. Termine la ligne. */
-	private void afficherEtiquetteCote(int ligne, String tourDe) {
+	private static void afficherEtiquetteCote(int ligne, String tourDe) {
 		String etiquette = null;
 		if (ligne == 0) etiquette = "Joueur Noir (en haut)";
 		if (ligne == 7) etiquette = "Joueur Blanc (en bas)";
@@ -93,6 +100,9 @@ public class Plateau {
 	public static boolean estAuJoueur(char piece, String tourDe) {
 		if (estVide(piece)) return false;
 		return tourDe.equals("blanc") ? estBlanc(piece) : estNoir(piece);
+	}
+	public static boolean estAdverse(char piece, char cible) {
+		return !estVide(cible) && estBlanc(piece) != estBlanc(cible);
 	}
 }
 
