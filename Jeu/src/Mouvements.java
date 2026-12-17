@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 /**
@@ -6,11 +7,53 @@ import java.util.Scanner;
  * (coupsTour, coupsFou...), et deplacer, qui joue le coup sur le plateau.
  */
 public class Mouvements {
-	static Scanner sc = new Scanner(System.in);
 
 
 
 
+	/** Coups du pion : 1 case en avant, 2 depuis la case de départ, prise en diagonale */
+	public static ArrayList<int[]> coupsPion(char[][] echiquier, int ligne, int col) {
+		ArrayList<int[]> coups = new ArrayList<>();
+		char pion = echiquier[ligne][col];
+
+		// Les blancs montent donc ligne - 1, les noirs descendent donc ligne + 1
+		int sens = Plateau.estBlanc(pion) ? -1 : 1;
+		int ligneDepart = Plateau.estBlanc(pion) ? 6 : 1;
+
+		// 1 case en avant si elle est vide
+		int l1 = ligne + sens;
+		if (Plateau.dansLePlateau(l1, col) && Plateau.estVide(echiquier[l1][col])) {
+			coups.add(new int[]{l1, col});
+
+			// 2 cases en avant si le pion n'a pas encore bougé et que la voie est libre
+			int l2 = ligne + 2 * sens;
+			if (ligne == ligneDepart && Plateau.estVide(echiquier[l2][col])) {
+				coups.add(new int[]{l2, col});
+			}
+		}
+		// Diagonale gauche
+		if (Plateau.dansLePlateau(l1, col - 1) && Plateau.estAdverse(pion, echiquier[l1][col - 1])) {
+			coups.add(new int[]{l1, col - 1});
+		}
+		// Diagonale droite
+		if (Plateau.dansLePlateau(l1, col + 1) && Plateau.estAdverse(pion, echiquier[l1][col + 1])) {
+			coups.add(new int[]{l1, col + 1});
+		}
+		return coups;
+	}
+
+
+	/** Renvoie la liste des cases où la pièce en "depart" peut aller */
+	public static ArrayList<int[]> coupsPossibles(char[][] echiquier, int[] depart) {
+		char piece = echiquier[depart[0]][depart[1]];
+
+		switch (piece) {
+			case 'p':
+			case 'P': return coupsPion(echiquier, depart[0], depart[1]);
+
+			default:  return new ArrayList<>();
+		}
+	}
 
 
 

@@ -4,5 +4,6 @@
  * prise en passant et promotion.
  */
 public class Regles {
+    static int nbTour = 1;
 
 }

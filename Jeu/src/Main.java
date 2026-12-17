@@ -11,20 +11,25 @@ public class Main {
 		String piece = "";
 
 		while (true) {
-			System.out.println("Tour du joueur " + tourDe);
-
+			// 1. Affichage du plateau
 			Plateau.afficherEchiquier(echiquier, tourDe);
-			piece = Saisie.choisirPiece(echiquier, tourDe);
+			// 2. Choisir la pièce
+			int[] depart = Saisie.choisirPiece(echiquier, tourDe);
+			// 3. Choisir la case d'arrivée (à faire : vérifier qu'elle est dans les coups possibles)
+			int[] arrivee = Saisie.choisirArrivee(echiquier, depart);
+			// 4. Jouer le coup
+			Mouvements.deplacement(echiquier, depart[0], arrivee[0], depart[1], arrivee[1]);
 
 
 
 
-
-			// Changement de tour
+			// Changement de joueur
 			if (tourDe.equals("blanc")) {
 				tourDe = "noir";
+				Regles.nbTour ++ ;
 			} else {
 				tourDe = "blanc";
+				Regles.nbTour ++ ;
 			}
 		}
 	}
