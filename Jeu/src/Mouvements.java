@@ -41,6 +41,76 @@ public class Mouvements {
 		return coups;
 	}
 
+	public static ArrayList<int[]> coupsFou(char[][] echiquier, int ligne, int col) {
+		ArrayList<int[]> coups = new ArrayList<>();
+		char fou = echiquier[ligne][col];
+		
+		//DIAGONAL GAUCHE HAUT
+		for(int i = 1; i < 8; i++) {
+			int l = ligne - i;
+			int c = col - i;
+			if(Plateau.dansLePlateau(l, c)) {
+				if(Plateau.estVide(echiquier[l][c])) {
+					coups.add(new int[]{l, c});
+				} else if(Plateau.estAdverse(fou, echiquier[l][c])) {
+					coups.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+
+		//DIAGONAL DROITE HAUT
+		for(int i = 1; i < 8; i++) {
+			int l = ligne - i;
+			int c = col + i;
+			if(Plateau.dansLePlateau(l, c)) {
+				if(Plateau.estVide(echiquier[l][c])) {
+					coups.add(new int[]{l, c});
+				} else if(Plateau.estAdverse(fou, echiquier[l][c])) {
+					coups.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+
+		//DIAGONAL GAUCHE BAS
+		for(int i = 1; i < 8; i++) {
+			int l = ligne + i;	
+			int c = col - i;
+			if(Plateau.dansLePlateau(l, c)) {
+				if(Plateau.estVide(echiquier[l][c])) {
+					coups.add(new int[]{l, c});
+				} else if(Plateau.estAdverse(fou, echiquier[l][c])) {
+					coups.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+
+		//DIAGONAL DROITE BAS
+		for(int i = 1; i < 8; i++) {
+			int l = ligne + i;
+			int c = col + i;
+			if(Plateau.dansLePlateau(l, c)) {
+				if(Plateau.estVide(echiquier[l][c])) {
+					coups.add(new int[]{l, c});
+				} else if(Plateau.estAdverse(fou, echiquier[l][c])) {
+					coups.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+
+		return coups;
+	}
 
 	/** Renvoie la liste des cases où la pièce en "depart" peut aller */
 	public static ArrayList<int[]> coupsPossibles(char[][] echiquier, int[] depart) {
@@ -49,6 +119,8 @@ public class Mouvements {
 		switch (piece) {
 			case 'p':
 			case 'P': return coupsPion(echiquier, depart[0], depart[1]);
+			case 'f':
+			case 'F': return coupsFou(echiquier, depart[0], depart[1]);
 
 			default:  return new ArrayList<>();
 		}
