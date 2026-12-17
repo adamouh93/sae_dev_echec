@@ -3,12 +3,11 @@
  * Contient le main et la boucle de jeu : tour de chaque joueur
  * et détection de la fin de partie.
  */
-public class Main {
+public class Boucle {
 	public static void main(String[] args) {
 		String tourDe = "blanc";
 		char[][] echiquier = Plateau.creerEchiquier();
-		Mouvements mouvements = new Mouvements();
-		String piece = "";
+
 
 		while (true) {
 			// 1. Affichage du plateau

@@ -11,13 +11,12 @@ public class Saisie {
         while (true) {
             int[] coord = lireSaisie("Choisissez une pièce à déplacer (ex : e2) :");
             char piece = echiquier[coord[0]][coord[1]];
-            if (!Plateau.dansLePlateau(coord[0], coord[1]))
-                System.out.println("La case choisi ne se trouve pas sur le plateau.");
-             else if (Plateau.estVide(piece))
+
+            if (Plateau.estVide(piece))
                 System.out.println("Aucune pièce à cette position.");
-             else if (!Plateau.estAuJoueur(piece, tourDe))
+            else if (!Plateau.estAuJoueur(piece, tourDe))
                 System.out.println("Ce n'est pas votre pièce.");
-             else
+            else
                 return coord;
         }
     }
@@ -46,7 +45,7 @@ public class Saisie {
         }
     }
 
-  /** Traduit la saisie(ex :e2) en coordonnees */
+    /** Traduit la saisie(ex :e2) en coordonnees */
     public static int[] traduction(String caseSaisie) {
         int ligne = 8 - Character.getNumericValue(caseSaisie.charAt(1));
         int col = caseSaisie.charAt(0) - 'a';
