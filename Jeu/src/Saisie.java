@@ -25,9 +25,9 @@ public class Saisie {
     /**  */
     public static int[] choisirArrivee (char[][] echiquier, int [] depart ) {
         while (true) {
-            int[] coord = lireSaisie("Choisissez la case d'arrivee de votre piece :");
+            int[] arrivee = lireSaisie("Choisissez la case d'arrivee de votre piece :");
             for (int[] coup : Mouvements.coupsPossibles(echiquier, depart)) {
-                if (coup[0] == coord[0] && coup[1] == coord[1]) return coord;
+                if (coup[0] == arrivee[0] && coup[1] == arrivee[1]) return arrivee;
             }
                 System.out.println("Cette pièce ne peut pas aller sur cette case.");
         }

@@ -22,6 +22,8 @@ public class Mouvements {
 			case 'D':return coupsReine(echiquier, depart[0], depart[1]);
 			case 't':
 			case 'T':return coupsTour(echiquier, depart[0], depart[1]);
+			case 'c':
+			case 'C':return coupsCavalier(echiquier, depart[0], depart[1]);
 
 
 			default:  return new ArrayList<>();
@@ -281,7 +283,7 @@ public class Mouvements {
 		}
 		return coupsReine;
 	}
-	/** Mouvement de la tour */
+	/** MOUVEMENT DE LA TOUR, HORIZONTALE ET VERTICAL */
 	public static ArrayList<int[]> coupsTour(char[][] echiquier, int ligne, int col){
 		ArrayList<int[]> coupsTour = new ArrayList<>();
 		char tour = echiquier[ligne][col];
@@ -294,7 +296,7 @@ public class Mouvements {
 			if (Plateau.dansLePlateau(ligne, c)) {
 				if (Plateau.estVide(echiquier[ligne][c])) {
 					coupsTour.add(new int[]{ligne, c});
-				} else if (Plateau.estAdverse(echiquier[ligne][c], echiquier[ligne][c])) {
+				} else if (Plateau.estAdverse(tour, echiquier[ligne][c])) {
 					coupsTour.add(new int[]{ligne, c});
 					break;
 				} else {
@@ -310,7 +312,7 @@ public class Mouvements {
 			if (Plateau.dansLePlateau(ligne, c)) {
 				if (Plateau.estVide(echiquier[ligne][c])) {
 					coupsTour.add(new int[]{ligne, c});
-				} else if (Plateau.estAdverse(echiquier[ligne][c], echiquier[ligne][c])) {
+				} else if (Plateau.estAdverse(tour, echiquier[ligne][c])) {
 					coupsTour.add(new int[]{ligne, c});
 					break;
 				} else {
@@ -326,7 +328,7 @@ public class Mouvements {
 			if (Plateau.dansLePlateau(l, col)) {
 				if (Plateau.estVide(echiquier[l][col])) {
 					coupsTour.add(new int[]{l, col});
-				} else if (Plateau.estAdverse(echiquier[ligne][col], echiquier[l][col])) {
+				} else if (Plateau.estAdverse(tour, echiquier[l][col])) {
 					coupsTour.add(new int[]{l, col});
 					break;
 				} else {
@@ -342,7 +344,7 @@ public class Mouvements {
 			if (Plateau.dansLePlateau(l, col)) {
 				if (Plateau.estVide(echiquier[l][col])) {
 					coupsTour.add(new int[]{l, col});
-				} else if (Plateau.estAdverse(echiquier[ligne][col], echiquier[l][col])) {
+				} else if (Plateau.estAdverse(tour, echiquier[l][col])) {
 					coupsTour.add(new int[]{l, col});
 					break;
 				} else {
@@ -353,6 +355,103 @@ public class Mouvements {
 
 		return coupsTour;
 	}
+
+	/**  MOUVEMENT CAVALIER,  +2 OU -2 SUR COL POUR DROITE ET GAUCHE/ET SUR LIGNE POUR HAUT ET BAS    */
+	public static ArrayList<int[]> coupsCavalier(char[][] echiquier, int ligne, int col){
+		char cavalier = echiquier[ligne][col];
+		ArrayList<int[]> coupsCavalier = new ArrayList<>();
+
+		/** VERIFICATION VERS LE HAUT */
+		for(int i = -1 ; i < 0 ; i += 2) {
+			int c = col + i;
+			int l = ligne + 2;
+			if (Plateau.dansLePlateau(l, c)) {
+				if (Plateau.estVide(echiquier[l][c])) {
+					coupsCavalier.add(new int[]{l, c});
+				} else if (Plateau.estAdverse(cavalier, echiquier[l][c])) {
+					coupsCavalier.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+
+		/** VERIFICATION VERS LE BAS  */
+		for(int i = -1 ; i < 0 ; i += 2) {
+			int c = col + i;
+			int l = ligne -2;
+			if (Plateau.dansLePlateau(l, c)) {
+				if (Plateau.estVide(echiquier[l][c])) {
+					coupsCavalier.add(new int[]{l, c});
+				} else if (Plateau.estAdverse(cavalier, echiquier[l][c])) {
+					coupsCavalier.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+
+		/** VERIFICATION VERS LA GAUCHE */
+		for(int i = -1 ; i < 0 ; i += 2) {
+			int c = col - 2;
+			int l = ligne + i;
+			if (Plateau.dansLePlateau(l, c)) {
+				if (Plateau.estVide(echiquier[l][c])) {
+					coupsCavalier.add(new int[]{l, c});
+				} else if (Plateau.estAdverse(cavalier, echiquier[l][c])) {
+					coupsCavalier.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+
+		/** VERS LA DROITE */
+		for(int i = -1 ; i < 0 ; i += 2) {
+			int c = col + 2;
+			int l = ligne + i;
+			if (Plateau.dansLePlateau(l, c)) {
+				if (Plateau.estVide(echiquier[l][c])) {
+					coupsCavalier.add(new int[]{l, c});
+				} else if (Plateau.estAdverse(cavalier, echiquier[l][c])) {
+					coupsCavalier.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+
+		return coupsCavalier;
+	}
+
+
+	/** PAS FINIIIIIIIIIIIIII */
+	public static ArrayList<int[]> coupsRoi (char[][] echiquier, int ligne, int col){
+		char roi = echiquier[ligne][col];
+		ArrayList<int[]> coupsRoi = new ArrayList<>();
+
+		for(int i = -1 ; i < 1 ; i += 2) {
+			int c = col + i;
+			int l = ligne + i;
+			if (Plateau.dansLePlateau(l, c)) {
+				if (Plateau.estVide(echiquier[l][c])) {
+					coupsRoi.add(new int[]{l, c});
+				} else if (Plateau.estAdverse(roi, echiquier[l][c])) {
+					coupsRoi.add(new int[]{l, c});
+					break;
+				} else {
+					break;
+				}
+			}
+		}
+		return coupsRoi;
+	}
+
+
 
 
 
