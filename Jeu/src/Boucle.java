@@ -4,7 +4,7 @@
  * et détection de la fin de partie.
  */
 public class Boucle {
-	public static void main(String[] args) {
+	public static void boucle() {
 		String tourDe = "blanc";
 		char[][] echiquier = Plateau.creerEchiquier();
 
